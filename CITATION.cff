@@ -1,13 +1,17 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this work, please cite it as below."
 type: software
-title: "Rare Disease, Real Kid: MVA Hackathon 2026 Submission"
+title: "Rare Disease, Real Kid: Diagnosing Mosaic Variegated Aneuploidy and Ranking Drugs to Repurpose"
+version: 1.0.0
+date-released: 2026-12-25
 authors:
   - family-names: Hwang
     given-names: Eunchan
+    orcid: "https://orcid.org/0009-0001-1444-4169"
 repository-code: "https://github.com/danielh325/EVA_MVA2026"
 keywords:
   - "rare disease"
   - "BUB1B"
   - "variant interpretation"
   - "drug repurposing"
+license: CC-BY-4.0

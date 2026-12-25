@@ -1,31 +1,38 @@
 <div align="center">
 
-# Rare Disease, Real Kid
+# Rare Disease, Real Kid: Diagnosing Mosaic Variegated Aneuploidy and Ranking Drugs to Repurpose
 
-**Finding the cause of a child's rare disease, then looking for drugs that might help**
+<a href="https://eunchan.dev"><b>Eunchan Hwang</b></a><br>
+Duke University
 
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-<img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white">
+**Rare Disease, Real Kid: MVA Hackathon 2026**
 
-[Hackathon](https://sagebio-rare-disease-real-kid-mva-hackathon-2026.hf.space/) · [Track 2 report](reports/track2-mechanism-and-repurposing.md) · [Portfolio](https://danielh325.github.io/eunchan/)
+<a href="reports/track2-mechanism-and-repurposing.md"><img alt="Report: Track 2" src="https://img.shields.io/badge/Report-Track%202-0B4F8A?style=flat-square"></a>
+<a href="https://sagebio-rare-disease-real-kid-mva-hackathon-2026.hf.space/"><img alt="Hackathon: Sage Bionetworks" src="https://img.shields.io/badge/Hackathon-Sage%20Bionetworks-555555?style=flat-square"></a>
+<a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/License-CC%20BY%204.0-6A1B9A?style=flat-square"></a>
+<a href="https://github.com/danielh325/EVA_MVA2026/releases/tag/v1.0.0"><img alt="Code: v1.0.0" src="https://img.shields.io/badge/Code-v1.0.0-2E7D32?style=flat-square&logo=github&logoColor=white"></a>
 
 <img src="reports/figures/t2-pathway-map.png" alt="Map of where each candidate drug acts in the BubR1 pathway" width="80%">
 
 </div>
 
-## Overview
-
-Submission for the **Rare Disease, Real Kid: MVA Hackathon 2026**, run by Sage Bionetworks, the MVA Society, Hugging Face and BEACON. Track 1 asks for the genetic cause of one child's condition. Track 2 asks which existing drugs could be repurposed for it.
-
-## Highlights
-
-- **Track 1 solved:** two causal *BUB1B* variants, scored **100/100** against the clinically confirmed answer key.
-- **Track 2:** seven repurposing candidates that all aim to restore one protein, BubR1.
-- **Checked against itself:** the report documents its own wrong turns and what corrected them.
+**In short:** we found the two *BUB1B* variants behind one child's rare disease (**100/100** against the clinically confirmed answer), then looked for existing drugs that might restore the missing protein, BubR1. The report also records where our own analysis went wrong and what corrected it.
 
 This is research, not medical advice.
 
-**Contents:** [Track 1 — solved](#track-1--solved) · [Track 2 — mechanism and repurposing](#track-2--mechanism-and-repurposing) · [Findings](#findings) · [Independent review](#independent-review) · [Layout](#layout) · [Reproducing](#reproducing) · [Identifiers](#identifiers) · [Data handling](#data-handling) · [AI and machine learning](#ai-and-machine-learning) · [Licences](#licences) · [Acknowledgement](#acknowledgement)
+## News
+
+- **2026-12-25** · Code release v1.0.0.
+
+## What is released
+
+- [x] Track 2 report with figures and a 3D structure viewer
+- [x] Track 2 analysis scripts with their saved outputs
+- [x] Track 1 results (summary below)
+- [ ] Track 1 pipeline code (not in this repository)
+- [ ] Patient sequence data (private, under the hackathon's terms)
+
+**Contents:** [Track 1](#track-1--solved) · [Track 2](#track-2--mechanism-and-repurposing) · [Findings](#findings) · [Independent review](#independent-review) · [Getting started](#getting-started) · [Data handling](#data-handling) · [AI and machine learning](#ai-and-machine-learning) · [License](#license) · [Citation](#citation)
 
 ## Track 1 — solved
 
@@ -69,7 +76,7 @@ Full analysis, candidate table, contraindications and validation plan in [`repor
 
 **Three distinct blind spots, and only one is about size.** A *schema* gap — nicotinamide riboside does not bind SIRT2, it raises the NAD⁺ SIRT2 consumes, and no graph encodes "increases availability of a cofactor", so substrate-pool interventions are invisible at any scale. A *semantics* gap — CREBBP and EP300 are already in PrimeKG as BUB1B interactors, and the graph still cannot say that *inhibiting* them should raise BubR1. And a *coverage* gap, found by auditing our own weakest claim: we wrote "no SIRT2 activator exists" on the strength of a graph lookup, and ChEMBL **CHEMBL4462** turns out to hold 4,236 activity records including a real activation set (EC150 15–25 µM, max activation 206–257 %) that neither graph carries. The practical conclusion survived — every one of those compounds is an unnamed preclinical chemical and there is no approved or clinical-stage SIRT2 activator — but the stated basis did not.
 
-**A pathogenicity score does not find the second allele, and the score that looks like a second opinion is not one.** The full AlphaGenome Atlas was queried against this genome — 3.98 million called SNVs, plus every possible change across *BUB1B*. Allele B ranks **306th of 3.98 million** on the Atlas variant-impact score, and that score is **60 % AlphaMissense re-entered as a feature**, which the Atlas's own SHAP release makes measurable rather than arguable. Against all 2,382 ClinVar SNVs in *BUB1B* the classified sets separate completely — benign ≤ 23.78, pathogenic ≥ 27.12 — and **allele B falls in the gap**, which is what a hypomorph should do. What the Atlas did add is a splice negative calibrated against the known splice-pathogenic variants of the same gene, and 35 named deep-intronic positions for the next family with a missing second allele. `reports/track1-alphagenome-atlas.md`.
+**A pathogenicity score does not find the second allele, and the score that looks like a second opinion is not one.** The full AlphaGenome Atlas was queried against this genome — 3.98 million called SNVs, plus every possible change across *BUB1B*. Allele B ranks **306th of 3.98 million** on the Atlas variant-impact score, and that score is **60 % AlphaMissense re-entered as a feature**, which the Atlas's own SHAP release makes measurable rather than arguable. Against all 2,382 ClinVar SNVs in *BUB1B* the classified sets separate completely — benign ≤ 23.78, pathogenic ≥ 27.12 — and **allele B falls in the gap**, which is what a hypomorph should do. What the Atlas did add is a splice negative calibrated against the known splice-pathogenic variants of the same gene, and 35 named deep-intronic positions for the next family with a missing second allele.
 
 **A standard secondary-findings filter asserts negatives it has not earned.** Filtering ClinVar to `Pathogenic|Likely_pathogenic` dropped **137 non-reference calls** on this genome, twelve reviewed by expert panel. It hid Factor V Leiden, and it let us write "no fluoropyrimidine toxicity risk allele" when the child carries an expert-panel `drug_response` *DPYD* variant.
 
@@ -77,7 +84,7 @@ Full analysis, candidate table, contraindications and validation plan in [`repor
 
 ## Independent review
 
-Three independent agents reviewed the dossier cold — clinical management, adversarial refutation, and experimental feasibility. They found more than a dozen self-review passes had, and the corrections are documented in the reports and `journals/` rather than quietly applied:
+Three independent agents reviewed the dossier cold — clinical management, adversarial refutation, and experimental feasibility. They found more than a dozen self-review passes had, and the corrections are documented in the report rather than quietly applied:
 
 - **A hard factual error, stated three times** — "K668 is deleted on the null allele" is false; `p.Leu737Ter` stops after residue 736 and 668 < 737.
 - **A safety-level misreading risk** — vincristine is a backbone agent of every standard rhabdomyosarcoma regimen and appeared in our contraindication list. §6 now opens with an explicit guard.
@@ -85,36 +92,28 @@ Three independent agents reviewed the dossier cold — clinical management, adve
 - **A finding stated backwards** — an incidental *LZTR1* variant should not prompt surveillance imaging.
 - **ACMG arithmetic that did not reach its stated conclusion** — 4 points is VUS, not Likely pathogenic.
 
-## Layout
+## Repository structure
 
 ```
-mva/
-  env/          setup; clear_execstack.py (PF_X on PT_GNU_STACK, for PyTorch 1.10 on kernel 7)
-  src/mva/      gene panels, Ensembl helpers, VEP REST client
-  track1/       00 reference · 01 normalise · 02 ClinVar · 03 locus deep-dive
-                04 mosaic aneuploidy (BAF) · 05 realign · 06 coverage+SV
-                07 phasing attempt · 08 aneuploidy from depth · 09 SV panel intersect
-                10-17 AlphaGenome Atlas: allele lookup · VCF scan · ClinVar benchmark
-                      BUB1B saturation map · figures · base editing · incidental
-                      findings · SHAP double-counting audit
-                exomiser/  unbiased HPO-only run
-  track2/       01 TxGNN zero-shot · 02 degree-controlled ranking · 03 GraphMask paths
-                04 OptimusKG coverage · 05 mechanism-anchored reachability
-                06 same on OptimusKG · 07 alternative targets · 08 pharmacogenomics
-                09 SIRT2 activator audit · 10 direction-of-effect audit (the 42:1 result)
-                11 direction breadth — 200 targets, median zero activation assays
-  results/      submission CSV, both reports, calendar
-reports/        Track 1 and Track 2 submissions, AlphaGenome companion, pitch script
-  figures/      BUB1B calibration and saturation-map figures
-journals/       daily working log, including what went wrong
-external/       third-party checkouts (not committed)
+reports/        Track 2 report, structure viewer and video script
+  figures/      figures used in the report
+mva/track2/     analysis scripts 01-26, each next to its saved output
+mva/results/    earlier copy of the Track 2 report
 ```
 
-## Reproducing
+The Track 1 pipeline, its report and the working journals are not in this repository. The Track 1 results above are a summary.
 
-Everything runs from the challenge VCF and FASTQs plus public reference data. `mva/env/download_refs.sh` and `download_refs2.sh` fetch GRCh38, ClinVar, AlphaMissense, Exomiser 15.1.0 with the 2512 hg38 bundle, and the Ensembl VEP 116 cache. The AlphaGenome Atlas tables are a separate ~393 GB download from `deepmind.google.com/science/alphagenome/downloads`; point `ATLAS_DIR` at them.
+## Getting started
 
-Three workarounds worth knowing: pandas 2 removed `DataFrame.append`, which TxGNN needs (pin 1.5.3); Harvard Dataverse returns 403 to the default `python-requests` User-Agent while serving curl the identical URL; and PyTorch 1.10's executable-stack flag blocks loading on Linux 6+.
+The public-database audits use only the Python standard library. This one takes about 15 seconds and prints the BubR1 result described in Findings:
+
+```bash
+git clone https://github.com/danielh325/EVA_MVA2026.git
+cd EVA_MVA2026
+python3 mva/track2/14_bub1b_cetsa_audit.py
+```
+
+The graph scripts (01–07) need TxGNN, PrimeKG and OptimusKG. Exact versions are in [`mva/track2/requirements.txt`](mva/track2/requirements.txt). If a Harvard Dataverse download returns 403, set a different User-Agent: it rejects the `python-requests` default.
 
 ## Identifiers
 
@@ -130,7 +129,7 @@ The challenge **sequence data** stays outside this repository, under `/mnt/data/
 
 *Disclosed per the hackathon rules as updated 28 August 2026, and extended past the minimum: several models produced **evidence** here rather than assisting with it, and a reader should be able to see which conclusion rests on which.*
 
-**Assistant:** Anthropic **Claude Opus 5** via **Claude Code** (agentic CLI, OAuth), **Claude Max** plan. It wrote and ran the whole pipeline and drafted the reports — every quantitative claim is produced by code in this repository and reproducible from it. Independent review was also AI-driven: three agents reviewed the dossier cold and found a hard factual error, a safety-level misreading risk, a missing surveillance guideline, a reversed finding and an ACMG miscalculation. Those corrections are documented in the reports and `journals/` rather than silently applied. *Data-handling setting is a per-account privacy preference and is recorded in the reports by the submitter.* No challenge data was pasted into a chat interface — the analysis ran locally against files on disk.
+**Assistant:** Anthropic **Claude Opus 5** via **Claude Code** (agentic CLI, OAuth), **Claude Max** plan. It wrote and ran the whole pipeline and drafted the reports — every quantitative claim is produced by code in this repository and reproducible from it. Independent review was also AI-driven: three agents reviewed the dossier cold and found a hard factual error, a safety-level misreading risk, a missing surveillance guideline, a reversed finding and an ACMG miscalculation. Those corrections are documented in the report rather than silently applied. *Data-handling setting is a per-account privacy preference and is recorded in the reports by the submitter.* No challenge data was pasted into a chat interface — the analysis ran locally against files on disk.
 
 **Models whose output is cited as evidence:**
 
@@ -154,7 +153,7 @@ The challenge **sequence data** stays outside this repository, under `/mnt/data/
 
 Neither graph was modified; both were queried as distributed. Scripts in [`mva/track2/`](mva/track2/).
 
-## Licences
+## License
 
 Code and reports CC BY 4.0, matching the hackathon terms. AlphaMissense is CC BY-NC-SA 4.0 and used under its non-commercial terms. AlphaGenome Atlas AVI scores are permissively licensed; the Atlas splicing and feature-importance sets are non-commercial only and used under those terms. ClinVar, gnomAD, Ensembl, UniProt, PrimeKG, OptimusKG, TxGNN and Exomiser under their respective licences.
 
@@ -162,12 +161,28 @@ Code and reports CC BY 4.0, matching the hackathon terms. AlphaMissense is CC BY
 
 To the child and family who chose to share a genome with strangers, and to the MVA Society, Sage Bionetworks, Hugging Face and BEACON for making it possible to do anything useful with it.
 
+## Citation
+
+```bibtex
+@software{hwang2026mva,
+  author  = {Hwang, Eunchan},
+  title   = {Rare Disease, Real Kid: Diagnosing Mosaic Variegated Aneuploidy and Ranking Drugs to Repurpose},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/danielh325/EVA_MVA2026}
+}
+```
+
+## Contact
+
+Questions and bug reports are welcome in [Issues](https://github.com/danielh325/EVA_MVA2026/issues), or email [eunchan.hwang@duke.edu](mailto:eunchan.hwang@duke.edu). If this work helps yours, a star helps other people find it.
+
 ---
 
 <div align="center">
 
 **Eunchan (Daniel) Hwang** · BME + CS at Duke
 
-[Portfolio](https://danielh325.github.io/eunchan/) · [GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
+[Portfolio](https://eunchan.dev) · [GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
 
 </div>
